@@ -174,12 +174,12 @@ export default function Hero() {
               }}
               transition={{ type: 'spring', stiffness: 220, damping: 20 }}
               style={{ transformStyle: 'preserve-3d' }}
-              className="glass-card relative overflow-hidden rounded-[1.85rem] border border-violet-500/30 bg-[#070b18] p-2 shadow-[0_28px_70px_-15px_rgba(10,14,32,0.65)] dark:border-cyan-400/25"
+              className="glass-card relative overflow-hidden rounded-[1.85rem] border border-violet-500/35 p-2 shadow-[0_28px_70px_-15px_rgba(10,14,32,0.55)] dark:border-cyan-400/30"
             >
               {/* Portrait Image (Responsive, unstretched, face-first framing) */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.4rem] bg-[#060913]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.4rem] bg-slate-100 dark:bg-slate-900">
                 <img
-                  src="/gokul-portrait.jpg"
+                  src={profile.portraitUrl}
                   alt="Gokul S — AI and Data Science Developer portrait"
                   className="h-full w-full object-cover object-top transition-transform duration-500"
                   loading="eager"
@@ -188,11 +188,11 @@ export default function Hero() {
                 {/* Subtle bottom gradient for clean caption legibility without covering face */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060913]/95 via-[#060913]/45 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060913]/90 via-[#060913]/40 to-transparent"
                 />
 
                 {/* Minimal Identity Overlay */}
-                <div className="absolute right-3.5 bottom-3.5 left-3.5 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#080d1d]/75 px-3.5 py-2.5 backdrop-blur-md">
+                <div className="absolute right-3.5 bottom-3.5 left-3.5 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#080d1d]/80 px-3.5 py-2.5 backdrop-blur-md">
                   <div>
                     <p className="font-display text-sm font-bold text-white">{profile.name}</p>
                     <p className="font-mono text-[10px] tracking-wider text-cyan-300 uppercase">
