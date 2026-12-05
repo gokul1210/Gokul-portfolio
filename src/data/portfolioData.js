@@ -33,7 +33,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/gokul-s-2304s/',
   github: 'https://github.com/gokul1210',
   isGithubPlaceholder: false,
-  portraitUrl: '/212224230075-.png',
+  portraitUrl: '/gokul-cutout.png',
 }
 
 export const careerInterests = [

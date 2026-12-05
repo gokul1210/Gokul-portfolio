@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
-import Preloader from './components/Preloader'
+import IntroAnimation from './components/IntroAnimation'
 import NeuralBackground from './components/NeuralBackground'
 import CustomCursor from './components/CustomCursor'
 import ScrollProgress from './components/ScrollProgress'
@@ -22,7 +22,17 @@ export default function App() {
     }
     return 'dark'
   })
-  const [loading, setLoading] = useState(true)
+
+  const [showIntro, setShowIntro] = useState(() => {
+    if (typeof window === 'undefined') return false
+    try {
+      const forceReplay = new URLSearchParams(window.location.search).has('intro')
+      if (forceReplay) return true
+      return sessionStorage.getItem('gokul-intro-played') !== '1'
+    } catch {
+      return false
+    }
+  })
 
   useEffect(() => {
     const root = document.documentElement
@@ -39,11 +49,14 @@ export default function App() {
     }
   }, [theme])
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const timer = setTimeout(() => setLoading(false), prefersReducedMotion ? 150 : 950)
-    return () => clearTimeout(timer)
-  }, [])
+  const handleIntroComplete = () => {
+    try {
+      sessionStorage.setItem('gokul-intro-played', '1')
+    } catch {
+      // Ignore storage access errors in private contexts
+    }
+    setShowIntro(false)
+  }
 
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
 
@@ -58,7 +71,7 @@ export default function App() {
           Skip to main content
         </a>
 
-        <Preloader isVisible={loading} />
+        {showIntro && <IntroAnimation onComplete={handleIntroComplete} />}
         <NeuralBackground theme={theme} />
         <CustomCursor />
         <ScrollProgress />
