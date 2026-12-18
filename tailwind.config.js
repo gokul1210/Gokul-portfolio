@@ -5,32 +5,34 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
-        obsidian: '#060913',
-        navy: '#0b1120',
+        obsidian: '#030303',
+        charcoal: '#0C0C10',
         electric: {
-          purple: '#8b5cf6',
-          violet: '#a78bfa',
-          cyan: '#22d3ee',
-          teal: '#06b6d4',
+          blue: '#1677FF',
+          red: '#FF304F',
         },
       },
       boxShadow: {
-        glow: '0 0 40px -10px rgba(139, 92, 246, 0.35)',
-        'glow-cyan': '0 0 40px -10px rgba(34, 211, 238, 0.3)',
+        'glow-blue': '0 10px 28px -12px rgba(22, 119, 255, 0.35)',
+        'glow-red': '0 10px 28px -12px rgba(255, 48, 79, 0.32)',
+        'glow-dual':
+          '0 12px 30px -14px rgba(22, 119, 255, 0.3), 0 12px 32px -16px rgba(255, 48, 79, 0.22)',
+        'edge-btn':
+          '0 8px 22px -8px rgba(22, 119, 255, 0.42), 0 8px 24px -10px rgba(255, 48, 79, 0.28)',
       },
       animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        float: 'float 6s ease-in-out infinite',
+        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        float: 'float 6.5s ease-in-out infinite',
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+          '50%': { transform: 'translateY(-8px)' },
         },
       },
     },

@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --bg-primary: #f6f8fc;
-    --bg-secondary: #edf1f9;
-    --surface-glass: rgba(255, 255, 255, 0.72);
-    --surface-border: rgba(15, 23, 42, 0.1);
-    --text-primary: #0f172a;
-    --text-muted: #475569;
-    --accent-purple: #7c3aed;
-    --accent-cyan: #0891b2;
+    --bg-primary: #f5f7fb;
+    --bg-secondary: #e8edf5;
+    --surface-glass: rgba(255, 255, 255, 0.88);
+    --surface-border: rgba(22, 119, 255, 0.16);
+    --text-primary: #09090b;
+    --text-muted: #52525b;
+    --accent-blue: #1677ff;
+    --accent-red: #ff304f;
     color-scheme: light;
   }
 
   html.dark {
-    --bg-primary: #060913;
-    --bg-secondary: #0b1120;
-    --surface-glass: rgba(15, 23, 42, 0.64);
-    --surface-border: rgba(148, 163, 184, 0.14);
-    --text-primary: #f8fafc;
-    --text-muted: #94a3b8;
-    --accent-purple: #a78bfa;
-    --accent-cyan: #22d3ee;
+    --bg-primary: #030303;
+    --bg-secondary: #0c0c10;
+    --surface-glass: rgba(12, 12, 16, 0.78);
+    --surface-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #ffffff;
+    --text-muted: #a1a1aa;
+    --accent-blue: #1677ff;
+    --accent-red: #ff304f;
     color-scheme: dark;
   }
 
@@ -36,7 +36,7 @@
     margin: 0;
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
     overflow-x: hidden;
   }
@@ -46,26 +46,147 @@
   .glass-card {
     background: var(--surface-glass);
     border: 1px solid var(--surface-border);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Clean charcoal card with restrained blue-to-crimson gradient hairline on hover */
+  .dual-edge-card {
+    position: relative;
+    background: var(--surface-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--surface-border);
+    transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+  }
+
+  .dual-edge-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(22, 119, 255, 0.42) 0%,
+      rgba(22, 119, 255, 0.12) 48%,
+      rgba(255, 48, 79, 0.36) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+  }
+
+  .dual-edge-card:hover::before {
+    opacity: 0.9;
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-violet-600 via-purple-500 to-cyan-500 dark:from-violet-400 dark:via-purple-300 dark:to-cyan-300 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#1677FF] via-[#60A5FA] to-[#FF304F] bg-clip-text text-transparent;
   }
 
   .cyber-grid-bg {
     background-image:
-      linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
-    background-size: 48px 48px;
+      linear-gradient(to right, rgba(22, 119, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22, 119, 255, 0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
   }
 
   html.dark .cyber-grid-bg {
     background-image:
-      linear-gradient(to right, rgba(167, 139, 250, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgba(22, 119, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 48, 79, 0.02) 1px, transparent 1px);
   }
+}
+
+/* Lightweight GPU Animations */
+@keyframes floatFileSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) rotate(1deg);
+  }
+}
+
+@keyframes lightTrailX {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(130vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes orbBreathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) scale(1.04);
+    opacity: 0.75;
+  }
+}
+
+/* Subtle organic edge-flame wisp animation around silhouette */
+@keyframes flameWispLeft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(-5px, -14px, 0) scale(1.06, 1.12) skewX(-3deg);
+    opacity: 0.36;
+  }
+}
+
+@keyframes flameWispRight {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(5px, -16px, 0) scale(1.08, 1.14) skewX(3deg);
+    opacity: 0.34;
+  }
+}
+
+.animate-file-slow {
+  animation: floatFileSlow 15s ease-in-out infinite;
+}
+
+.animate-trail-x {
+  animation: lightTrailX 18s linear infinite;
+}
+
+.animate-orb-breathe {
+  animation: orbBreathe 14s ease-in-out infinite;
+}
+
+.animate-flame-left {
+  animation: flameWispLeft 6.8s ease-in-out infinite;
+}
+
+.animate-flame-right {
+  animation: flameWispRight 7.6s ease-in-out infinite;
 }
 
 /* Custom sleek scrollbar */
@@ -78,17 +199,24 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.35);
+  background: linear-gradient(180deg, rgba(22, 119, 255, 0.45), rgba(255, 48, 79, 0.4));
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.55);
+  background: linear-gradient(180deg, rgba(22, 119, 255, 0.75), rgba(255, 48, 79, 0.7));
 }
 
-/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-file-slow,
+  .animate-trail-x,
+  .animate-orb-breathe,
+  .animate-flame-left,
+  .animate-flame-right {
+    animation: none !important;
   }
 }

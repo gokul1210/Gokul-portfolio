@@ -69,7 +69,6 @@ export default function CustomCursor() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[90]" aria-hidden="true">
-      {/* Outer spring ring */}
       <motion.div
         style={{
           x: ringX,
@@ -78,15 +77,14 @@ export default function CustomCursor() {
           translateY: '-50%',
         }}
         animate={{
-          scale: clicking ? 0.8 : hoveringInteractive ? 1.55 : 1,
-          borderColor: hoveringInteractive ? 'rgba(34, 211, 238, 0.7)' : 'rgba(167, 139, 250, 0.45)',
-          backgroundColor: hoveringInteractive ? 'rgba(34, 211, 238, 0.08)' : 'rgba(139, 92, 246, 0)',
+          scale: clicking ? 0.8 : hoveringInteractive ? 1.5 : 1,
+          borderColor: hoveringInteractive ? 'rgba(255, 48, 79, 0.78)' : 'rgba(22, 119, 255, 0.55)',
+          backgroundColor: hoveringInteractive ? 'rgba(255, 48, 79, 0.08)' : 'rgba(22, 119, 255, 0)',
         }}
         transition={{ duration: 0.16 }}
         className="fixed top-0 left-0 h-8 w-8 rounded-full border-[1.5px] backdrop-blur-[1px]"
       />
 
-      {/* Precision center dot */}
       <motion.div
         style={{
           x: cursorX,
@@ -95,9 +93,10 @@ export default function CustomCursor() {
           translateY: '-50%',
         }}
         animate={{
-          scale: clicking ? 0.65 : hoveringInteractive ? 0.5 : 1,
+          scale: clicking ? 0.65 : hoveringInteractive ? 0.75 : 1,
+          backgroundColor: hoveringInteractive ? '#FF304F' : '#1677FF',
         }}
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]"
+        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full"
       />
     </div>
   )

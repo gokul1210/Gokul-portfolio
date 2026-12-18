@@ -12,8 +12,10 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
 import Education from './components/Education'
+import Achievements from './components/Achievements'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import { introAudio } from './utils/introAudio'
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -33,6 +35,8 @@ export default function App() {
       return false
     }
   })
+  const [soundEnabled, setSoundEnabled] = useState(false)
+  const [introRunId, setIntroRunId] = useState(0)
 
   useEffect(() => {
     const root = document.documentElement
@@ -45,7 +49,7 @@ export default function App() {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#060913' : '#f6f8fc')
+      metaTheme.setAttribute('content', theme === 'dark' ? '#030303' : '#F5F7FB')
     }
   }, [theme])
 
@@ -58,25 +62,53 @@ export default function App() {
     setShowIntro(false)
   }
 
+  const handleToggleSound = () => {
+    const next = !soundEnabled
+    introAudio.setEnabled(next)
+    setSoundEnabled(next)
+  }
+
+  const handleReplayIntro = () => {
+    introAudio.stopActive()
+    if (soundEnabled) {
+      introAudio.ensureContext()
+    }
+    setIntroRunId((id) => id + 1)
+    setShowIntro(true)
+  }
+
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-hidden">
+      <div className="relative min-h-screen overflow-x-hidden bg-[#F5F7FB] text-zinc-900 dark:bg-[#030303] dark:text-white">
         {/* Skip to content link for keyboard accessibility */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[110] focus:rounded-xl focus:bg-violet-600 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[110] focus:rounded-xl focus:bg-[#1677FF] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
         >
           Skip to main content
         </a>
 
-        {showIntro && <IntroAnimation onComplete={handleIntroComplete} />}
+        {showIntro && (
+          <IntroAnimation
+            key={introRunId}
+            soundEnabled={soundEnabled}
+            onToggleSound={handleToggleSound}
+            onComplete={handleIntroComplete}
+          />
+        )}
         <NeuralBackground theme={theme} />
         <CustomCursor />
         <ScrollProgress />
 
-        <Navbar theme={theme} onToggleTheme={toggleTheme} />
+        <Navbar
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onReplayIntro={handleReplayIntro}
+          soundEnabled={soundEnabled}
+          onToggleSound={handleToggleSound}
+        />
 
         <main id="main-content" className="relative z-10">
           <Hero />
@@ -85,6 +117,7 @@ export default function App() {
           <Projects />
           <Experience />
           <Education />
+          <Achievements />
           <Contact />
         </main>
 

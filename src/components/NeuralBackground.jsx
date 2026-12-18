@@ -1,131 +1,116 @@
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
+
+const FLOATING_FILES = [
+  {
+    id: 'file-1',
+    name: 'rag_index.bin',
+    pos: 'top-[14%] left-[3.5%]',
+    delay: '0s',
+  },
+  {
+    id: 'file-2',
+    name: 'pipeline.py',
+    pos: 'top-[24%] right-[3.5%]',
+    delay: '-4s',
+  },
+  {
+    id: 'file-3',
+    name: 'vectors.db',
+    pos: 'bottom-[20%] left-[4%]',
+    delay: '-8s',
+  },
+  {
+    id: 'file-4',
+    name: 'schema.json',
+    pos: 'bottom-[15%] right-[4%]',
+    delay: '-11s',
+  },
+]
+
+function DigitalFilePanel({ file, isDark }) {
+  return (
+    <div
+      style={{ animationDelay: file.delay }}
+      className={`animate-file-slow pointer-events-none absolute hidden w-36 xl:block ${file.pos}`}
+    >
+      <div
+        className={`relative overflow-hidden rounded-xl border p-2.5 ${
+          isDark
+            ? 'border-[#1677FF]/25 bg-[#0A0C12]/45 opacity-[0.26]'
+            : 'border-[#1677FF]/20 bg-white/40 opacity-35'
+        }`}
+        style={{
+          clipPath: 'polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%)',
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="absolute top-0 right-0 h-3 w-3 border-b border-l border-[#1677FF]/30 bg-[#1677FF]/10"
+        />
+        <div className="flex items-center gap-1.5">
+          <span className="h-1 w-1 rounded-full bg-[#1677FF]" />
+          <span className="h-1 w-1 rounded-full bg-[#FF304F]/80" />
+          <span className="ml-1 truncate font-mono text-[8px] tracking-wider text-[#60A5FA]/80">
+            {file.name}
+          </span>
+        </div>
+        <div className="mt-2 space-y-1.5">
+          <div className="h-[1.5px] w-4/5 rounded-full bg-gradient-to-r from-[#1677FF]/55 to-[#FF304F]/35" />
+          <div className="h-[1.5px] w-3/5 rounded-full bg-[#1677FF]/30" />
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function NeuralBackground({ theme }) {
-  const canvasRef = useRef(null)
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
-
-    const ctx = canvas.getContext('2d')
-    let animationFrameId
-    let width = (canvas.width = window.innerWidth)
-    let height = (canvas.height = window.innerHeight)
-
-    const isMobile = width < 768
-    const particleCount = isMobile ? 26 : 52
-    const connectionDistance = isMobile ? 110 : 145
-
-    const mouse = { x: null, y: null, radius: 140 }
-
-    const particles = Array.from({ length: particleCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      radius: Math.random() * 1.6 + 0.9,
-      isCyan: Math.random() > 0.5,
-    }))
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth
-      height = canvas.height = window.innerHeight
-    }
-
-    const handleMouseMove = (e) => {
-      mouse.x = e.clientX
-      mouse.y = e.clientY
-    }
-
-    const handleMouseLeave = () => {
-      mouse.x = null
-      mouse.y = null
-    }
-
-    window.addEventListener('resize', handleResize)
-    window.addEventListener('mousemove', handleMouseMove, { passive: true })
-    window.addEventListener('mouseleave', handleMouseLeave)
-
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height)
-
-      const isDark = theme === 'dark'
-      const dotPurple = isDark ? 'rgba(167, 139, 250, 0.55)' : 'rgba(124, 58, 237, 0.35)'
-      const dotCyan = isDark ? 'rgba(34, 211, 238, 0.55)' : 'rgba(8, 145, 178, 0.35)'
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i]
-        p.x += p.vx
-        p.y += p.vy
-
-        if (p.x < 0 || p.x > width) p.vx *= -1
-        if (p.y < 0 || p.y > height) p.vy *= -1
-
-        // Subtle pointer repulsion
-        if (mouse.x !== null && mouse.y !== null) {
-          const dx = p.x - mouse.x
-          const dy = p.y - mouse.y
-          const dist = Math.hypot(dx, dy)
-          if (dist < mouse.radius && dist > 0) {
-            const force = (mouse.radius - dist) / mouse.radius
-            p.x += (dx / dist) * force * 0.8
-            p.y += (dy / dist) * force * 0.8
-          }
-        }
-
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2)
-        ctx.fillStyle = p.isCyan ? dotCyan : dotPurple
-        ctx.fill()
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j]
-          const dx = p.x - p2.x
-          const dy = p.y - p2.y
-          const dist = Math.hypot(dx, dy)
-
-          if (dist < connectionDistance) {
-            const alpha = (1 - dist / connectionDistance) * (isDark ? 0.16 : 0.1)
-            ctx.beginPath()
-            ctx.moveTo(p.x, p.y)
-            ctx.lineTo(p2.x, p2.y)
-            ctx.strokeStyle = p.isCyan
-              ? `rgba(34, 211, 238, ${alpha})`
-              : `rgba(139, 92, 246, ${alpha})`
-            ctx.lineWidth = 0.8
-            ctx.stroke()
-          }
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(draw)
-    }
-
-    draw()
-
-    return () => {
-      cancelAnimationFrame(animationFrameId)
-      window.removeEventListener('resize', handleResize)
-      window.removeEventListener('mousemove', handleMouseMove)
-      window.removeEventListener('mouseleave', handleMouseLeave)
-    }
-  }, [theme])
+  const isDark = theme === 'dark'
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      {/* Subtle futuristic grid */}
-      <div className="cyber-grid-bg absolute inset-0 opacity-70" />
+      {/* Subtle Masked Architectural Grid */}
+      <div
+        className="cyber-grid-bg absolute inset-0 opacity-60"
+        style={{
+          maskImage: 'radial-gradient(ellipse 80% 75% at 50% 42%, black 25%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 80% 75% at 50% 42%, black 25%, transparent 100%)',
+        }}
+      />
 
-      {/* Soft ambient radial glows */}
-      <div className="absolute -top-32 right-[-10%] h-[460px] w-[460px] rounded-full bg-violet-600/15 blur-[130px] dark:bg-violet-600/20" />
-      <div className="absolute top-[42%] -left-40 h-[420px] w-[420px] rounded-full bg-cyan-500/10 blur-[130px] dark:bg-cyan-500/15" />
-      <div className="absolute bottom-[-120px] right-[18%] h-[360px] w-[360px] rounded-full bg-purple-500/10 blur-[130px]" />
+      {/* Quiet Blended Blue-to-Crimson Atmospheric Gradient Washes */}
+      <div
+        className="animate-orb-breathe absolute -top-40 left-[12%] h-[380px] w-[380px] rounded-full blur-[140px]"
+        style={{
+          background: isDark
+            ? 'radial-gradient(circle, rgba(22,119,255,0.11) 0%, rgba(255,48,79,0.05) 60%, transparent 80%)'
+            : 'radial-gradient(circle, rgba(22,119,255,0.07) 0%, rgba(255,48,79,0.03) 60%, transparent 80%)',
+        }}
+      />
+      <div
+        style={{
+          animationDelay: '-6s',
+          background: isDark
+            ? 'radial-gradient(circle, rgba(22,119,255,0.09) 0%, rgba(255,48,79,0.06) 62%, transparent 82%)'
+            : 'radial-gradient(circle, rgba(22,119,255,0.06) 0%, rgba(255,48,79,0.03) 62%, transparent 82%)',
+        }}
+        className="animate-orb-breathe absolute right-[6%] bottom-[-140px] h-[380px] w-[380px] rounded-full blur-[145px]"
+      />
 
-      {/* Interactive neural network particle layer */}
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+      {/* Minimal Smooth Blue Light Trails */}
+      <div
+        style={{ animationDelay: '-3s', animationDuration: '18s' }}
+        className="animate-trail-x absolute top-[26%] left-0 h-[1px] w-44 rounded-full bg-gradient-to-r from-transparent via-[#FF304F]/35 to-[#1677FF]/80"
+      />
+      <div
+        style={{ animationDelay: '-11s', animationDuration: '22s' }}
+        className="animate-trail-x absolute top-[68%] left-0 h-[1px] w-52 rounded-full bg-gradient-to-r from-transparent via-[#FF304F]/30 to-[#1677FF]/75"
+      />
+
+      {/* Subtle Edge-Tucked Floating Digital File Shapes on Wide Desktop */}
+      {FLOATING_FILES.map((file) => (
+        <DigitalFilePanel key={file.id} file={file} isDark={isDark} />
+      ))}
     </div>
   )
 }

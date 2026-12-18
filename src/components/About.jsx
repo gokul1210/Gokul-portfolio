@@ -21,21 +21,22 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="glass-card rounded-3xl p-6 sm:p-8 lg:col-span-7"
+          className="dual-edge-card relative overflow-hidden rounded-3xl p-6 transition-all sm:p-8 lg:col-span-7"
         >
-          <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-300">
+
+          <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#1677FF]/35 bg-[#1677FF]/10 text-[#1677FF]">
             <Sparkles className="h-5 w-5" />
           </div>
 
-          <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
+          <h3 className="font-display text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl">
             Turning data and curiosity into dependable applications.
           </h3>
 
-          <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-zinc-600 dark:text-[#A1A1AA] sm:text-base">
             <p>
-              I&apos;m <strong className="font-semibold text-slate-900 dark:text-white">Gokul S</strong>, a III Year
+              I&apos;m <strong className="font-semibold text-zinc-900 dark:text-white">Gokul S</strong>, a III Year
               B.Tech Artificial Intelligence and Data Science student at{' '}
-              <strong className="font-semibold text-slate-900 dark:text-white">
+              <strong className="font-semibold text-zinc-900 dark:text-white">
                 Saveetha Engineering College
               </strong>{' '}
               (expected graduation 2028). My academic and personal projects focus on understanding how machine
@@ -44,12 +45,12 @@ export default function About() {
             </p>
             <p>
               Through my web development internship at{' '}
-              <strong className="font-semibold text-slate-900 dark:text-white">
+              <strong className="font-semibold text-zinc-900 dark:text-white">
                 Retech Solutions Pvt. Ltd.
               </strong>
               , I built an online sports web platform using Django and experienced real-world development
               workflows. On campus, I serve as an{' '}
-              <strong className="font-semibold text-slate-900 dark:text-white">
+              <strong className="font-semibold text-zinc-900 dark:text-white">
                 SEC IDEA Lab Ambassador
               </strong>
               , supporting event coordination, management, and student engagement.
@@ -58,10 +59,14 @@ export default function About() {
 
           <div className="mt-6 flex flex-wrap gap-2">
             {['Python Developer', 'RAG & GenAI Explorer', 'Django & React Builder', 'Campus Ambassador'].map(
-              (tag) => (
+              (tag, i) => (
                 <span
                   key={tag}
-                  className="rounded-lg border border-slate-200/80 bg-white/60 px-3 py-1.5 font-mono text-xs text-slate-700 dark:border-slate-700/80 dark:bg-slate-900/60 dark:text-slate-300"
+                  className={`rounded-lg border px-3 py-1.5 font-mono text-xs ${
+                    i % 2 === 0
+                      ? 'border-[#1677FF]/30 bg-[#1677FF]/10 text-[#1677FF] dark:text-blue-300'
+                      : 'border-[#FF304F]/30 bg-[#FF304F]/10 text-[#FF304F] dark:text-rose-300'
+                  }`}
                 >
                   {tag}
                 </span>
@@ -76,30 +81,39 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="glass-card flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-5"
+          className="dual-edge-card relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 transition-all sm:p-8 lg:col-span-5"
         >
           <div>
-            <div className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-cyan-600 uppercase dark:text-cyan-400">
-              <Compass className="h-4 w-4" />
-              Career Interests
+            <div className="mb-4 flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#1677FF] uppercase">
+              <Compass className="h-4 w-4 text-[#FF304F]" />
+              Focus &amp; Journey
             </div>
 
             <div className="space-y-3.5">
-              {careerInterests.map((interest) => {
+              {careerInterests.map((interest, idx) => {
                 const Icon = interest.icon
+                const isRed = idx % 2 === 1
                 return (
                   <div
                     key={interest.title}
-                    className="group flex items-start gap-3.5 rounded-2xl border border-slate-200/70 bg-white/50 p-3.5 transition-colors hover:border-violet-500/40 dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-cyan-400/40"
+                    className={`group flex items-start gap-3.5 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-3.5 transition-colors dark:border-zinc-800/90 dark:bg-[#030303]/85 ${
+                      isRed ? 'hover:border-[#FF304F]/45' : 'hover:border-[#1677FF]/55'
+                    }`}
                   >
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/15 to-cyan-500/15 text-violet-600 dark:text-cyan-300">
+                    <div
+                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
+                        isRed
+                          ? 'border-[#FF304F]/30 bg-[#FF304F]/10 text-[#FF304F]'
+                          : 'border-[#1677FF]/30 bg-[#1677FF]/10 text-[#1677FF]'
+                      }`}
+                    >
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
-                      <h4 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                      <h4 className="font-display text-sm font-bold text-zinc-900 dark:text-white">
                         {interest.title}
                       </h4>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                      <p className="mt-0.5 text-xs leading-relaxed text-zinc-600 dark:text-[#A1A1AA]">
                         {interest.description}
                       </p>
                     </div>

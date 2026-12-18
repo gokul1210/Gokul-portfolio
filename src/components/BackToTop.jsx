@@ -27,7 +27,7 @@ export default function BackToTop() {
           whileHover={{ y: -3 }}
           whileTap={{ scale: 0.95 }}
           aria-label="Back to top"
-          className="glass-card fixed right-5 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-xl border border-violet-500/30 text-slate-800 shadow-lg transition-colors hover:border-cyan-400/60 hover:text-cyan-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:text-slate-100 dark:hover:text-cyan-300 sm:right-7 sm:bottom-7"
+          className="dual-edge-card fixed right-5 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-xl text-zinc-800 shadow-lg transition-all hover:text-[#1677FF] hover:shadow-edge-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1677FF] dark:text-white dark:hover:text-[#1677FF] sm:right-7 sm:bottom-7"
         >
           <ArrowUp className="h-5 w-5" />
         </motion.button>
